@@ -1,0 +1,13 @@
+Welcome to the tip-eks-cluster wiki!
+
+###First Step Create Tag###
+
+aws ec2 create-tags --resources subnet-0f8302a3043106afb subnet-0ad3b9a831a92339e subnet-0d56797fe46280acc --tags \
+    Key=kubernetes.io/cluster/tip-eks-prod-cluster,Value=shared \
+    Key=kubernetes.io/role/internal-elb,Value=1
+
+###Verify Tags###
+
+aws ec2 describe-tags --filters "Name=resource-id,Values=subnet-0f8302a3043106afb"
+
+ 
